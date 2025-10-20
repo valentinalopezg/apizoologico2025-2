@@ -13,6 +13,9 @@ const port = 3000;
 // Importa las rutas de animales definidas en routes/animal.js
 const animalRoutes = require("./routes/animal");
 
+// Importa las rutas de autenticaciòn definidas en routes/authentication.js
+const authRoutes = require("./routes/authentication")
+
 // Importa mongoose para conectarse a MongoDB
 const mongoose = require("mongoose");
 
@@ -32,13 +35,14 @@ app.use(parser.json());
 // Ejemplo: /animals → /api/animals
 app.use("/api", animalRoutes);
 
+app.use("/api", authRoutes);
 // Middleware integrado en Express para interpretar JSON (similar a parser.json())
 app.use(express.json());
 
 
 // Conexión a la base de datos MongoDB usando la URI del archivo .env
 mongoose
-    .connect(process.env.MONGODB_URI)
+    .connect(process.env.MONGODB_URL)
     .then(() => console.log("Conexión exitosa")) // Mensaje en consola si se conecta
     .catch((error) => console.log(error));       // Mensaje en consola si falla
 
